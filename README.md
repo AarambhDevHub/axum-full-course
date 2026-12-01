@@ -9,10 +9,10 @@ A beginner-to-advanced **Axum 0.8** course: 44 modules and 6 capstone projects. 
 small crate you can run, break and fix, with a README (endpoints, `curl` commands, common mistakes,
 exercises) and a heavily commented `src/main.rs`.
 
-> **Status — Modules 01–06 are available now.**
+> **Status — Modules 01–07 are available now.**
 > The course is released one video at a time. A module is added to this repository when its YouTube
 > video goes live, so this repository contains exactly the modules you can watch today.
-> Modules 07–44 and the six capstone projects are **coming soon**.
+> Modules 08–44 and the six capstone projects are **coming soon**.
 
 ## Quick Start
 
@@ -39,6 +39,9 @@ curl -s http://127.0.0.1:3005/products/7
 
 cargo run -p module-06-responses
 curl -si http://127.0.0.1:3006/items/9
+
+cargo run -p module-07-state
+curl -s http://127.0.0.1:3007/counter
 ```
 
 Every module honours `AXUM_PORT`:
@@ -123,7 +126,7 @@ in this repository when its video is published; until then it is marked **Coming
 | 04 | [Routing](./module-04-routing) | [link](https://youtu.be/kpo6hOY6CAU) | B | `route`, `{id}`, `{*rest}`, `nest`, `merge`, fallbacks, 404/405, `any`/`on`, HEAD, trailing slashes, services | 3004 | **Available now** |
 | 05 | [Extractors](./module-05-extractors) | [link](https://youtu.be/UX3l7wU7IFA) | B | every built-in extractor, `Option`/`Result`, order, **custom extractors and rejections** | 3005 | **Available now** |
 | 06 | [Responses in Depth](./module-06-responses) | [link](https://youtu.be/M1NawhxMM_c) | B | the response grammar, `IntoResponse`, `IntoResponseParts`, streaming, **custom response types and parts** | 3006 | **Available now** |
-| 07 | Shared State | — | B | `State`, locks vs atomics, `FromRef`, DI with trait objects, **state-aware extractor**, testing with fakes | 3007 | Coming soon |
+| 07 | [Shared State](./module-07-state) | [link](https://youtu.be/KvEPS-Q71hU) | B | `State`, locks vs atomics, `FromRef`, DI with trait objects, **state-aware extractor**, testing with fakes | 3007 | **Available now** |
 | 08 | Error Handling | — | B | `AppError`, `thiserror`, `anyhow`, `WithRejection`, problem JSON, panics, logging, **custom error types** | 3008 | Coming soon |
 | 09 | Validation and Custom Extractors | — | A | `validator`, `garde`, `ValidatedJson`, derive macros, body limits, `JsonOrForm`, `Cached`, reading a body twice | 3009 | Coming soon |
 
@@ -199,7 +202,7 @@ in this repository when its video is published; until then it is marked **Coming
 
 ## Requirements
 
-- Rust **1.80 or newer** for Modules 01–06 (install with [rustup](https://rustup.rs)). Later parts use
+- Rust **1.80 or newer** for Modules 01–07 (install with [rustup](https://rustup.rs)). Later parts use
   `sqlx 0.9`, which needs Rust **1.94+**; each module's README states its requirement.
 - [curl](https://curl.se) for trying every endpoint (every module README gives the exact commands).
 - An editor with `rust-analyzer` for the exercises.
@@ -214,7 +217,7 @@ Optional, only for the database and capstone modules (14–17 and later):
 ```bash
 cargo check --workspace --all-targets      # everything currently published compiles
 cargo clippy --workspace --all-targets     # no warnings
-cargo test --workspace                     # Modules 01–06 need nothing external
+cargo test --workspace                     # Modules 01–07 need nothing external
 ```
 
 As more modules are published, some of their tests will use Postgres/Redis or external tools; the
@@ -263,7 +266,8 @@ Each capstone will be one crate, published after the modules it depends on.
 ├── module-03-handlers-responses/
 ├── module-04-routing/
 ├── module-05-extractors/
-├── module-06-responses/              # each crate contains:
+├── module-06-responses/
+├── module-07-state/                  # each crate contains:
 │   ├── Cargo.toml
 │   ├── README.md         # endpoints, key concepts, Try It, mistakes, exercises
 │   └── src/main.rs       # LESSON banners + "What it does / Why it matters" comments
@@ -283,7 +287,7 @@ cp .env.example .env
 docker compose up -d postgres redis
 ```
 
-Modules 01–06 need neither. Database modules include their own `migrations/` folder and create their
+Modules 01–07 need neither. Database modules include their own `migrations/` folder and create their
 tables at startup, so a fresh Postgres is enough once those modules are published.
 
 ## Troubleshooting
@@ -292,7 +296,7 @@ tables at startup, so a fresh Postgres is enough once those modules are publishe
 - **A panic at startup mentioning an invalid route** — you used the pre-0.8 `/:id` syntax; write `/{id}`.
 - **Huge handler error messages** — add `#[axum::debug_handler]` (needs axum's `macros` feature; Module 09 enables it).
 - **`ConnectInfo` fails at runtime** — serve with `app.into_make_service_with_connect_info::<SocketAddr>()` (Module 05).
-- **Old compiler** — `rustc --version` must be 1.80 or newer for Modules 01–06.
+- **Old compiler** — `rustc --version` must be 1.80 or newer for Modules 01–07.
 
 ## About this Axum Version
 

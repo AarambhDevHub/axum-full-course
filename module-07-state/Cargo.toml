@@ -1,0 +1,19 @@
+[package]
+name = "module-07-state"
+version = "0.1.0"
+edition = "2021"
+description = "Axum Full Course, Module 07: shared state — State, with_state, FromRef sub-states, std vs tokio locks, Extension, trait objects"
+
+[dependencies]
+# The web framework (workspace-pinned to 0.8.9).
+axum = { workspace = true }
+# Async runtime: #[tokio::main], the TcpListener, and tokio::sync::RwLock.
+tokio = { workspace = true }
+# serde derive for the todo JSON bodies.
+serde = { workspace = true }
+# JSON serialization for the typed responses.
+serde_json = { workspace = true }
+
+[dev-dependencies]
+# `ServiceExt::oneshot` lets the tests call the Router directly, no socket needed.
+tower = { workspace = true }

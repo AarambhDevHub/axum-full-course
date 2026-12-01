@@ -146,4 +146,4 @@ curl -N -s $BASE/stream                               # chunks arrive one by one
 
 Previous: [Module 05](../module-05-extractors)
 
-Next: Module 07 - Shared State (coming soon — published with its video)
+Next: [Module 07 - Shared State](../module-07-state)
