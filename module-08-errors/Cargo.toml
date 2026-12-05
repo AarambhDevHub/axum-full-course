@@ -1,0 +1,28 @@
+[package]
+name = "module-08-errors"
+version = "0.1.0"
+edition = "2021"
+description = "Axum Full Course, Module 08: error handling — AppError + IntoResponse, thiserror, anyhow, custom rejections, problem JSON, timeouts"
+
+[dependencies]
+# The web framework (workspace-pinned to 0.8.9).
+axum = { workspace = true }
+# Async runtime; also provides the sleep used by the timeout lesson.
+tokio = { workspace = true }
+# serde/serde_json for the problem-details JSON bodies.
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Structured error enums: #[derive(Error)] gives Display + cheap conversions.
+thiserror = { workspace = true }
+# Context-rich `?` chains for handlers that should just give up with a 500.
+anyhow = { workspace = true }
+# `WithRejection` — turn extractor rejections into your own error type.
+axum-extra = { workspace = true, features = ["with-rejection"] }
+# TimeoutLayer + HandleErrorLayer for the fallible-service lesson.
+tower = { workspace = true, features = ["timeout", "util"] }
+# `CatchPanicLayer` turns a handler panic into a normal response.
+tower-http = { workspace = true, features = ["catch-panic"] }
+
+[dev-dependencies]
+# `oneshot` for socket-free tests of the error shapes.
+tower = { workspace = true }

@@ -177,4 +177,4 @@ curl -si -X POST -H 'content-type: application/json' \
 
 Previous: [Module 06](../module-06-responses)
 
-Next: Module 08 - Error Handling (coming soon — published with its video)
+Next: [Module 08 - Error Handling](../module-08-errors)
