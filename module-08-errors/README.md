@@ -229,4 +229,4 @@ The server console prints one `[error] METHOD /path -> status (message)` line pe
 
 Previous: [Module 07](../module-07-state)
 
-Next: Module 09 - Validation and Custom Extractors (coming soon — published with its video)
+Next: [Module 09 - Validation and Custom Extractors](../module-09-validation)

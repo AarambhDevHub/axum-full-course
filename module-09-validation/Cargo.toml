@@ -1,0 +1,25 @@
+[package]
+name = "module-09-validation"
+version = "0.1.0"
+edition = "2021"
+description = "Axum Full Course, Module 09: validation and custom extractors — validator, garde, ValidatedJson, derive macros, body limits, Cached"
+
+[dependencies]
+# The web framework. The `macros` feature enables #[debug_handler] and the
+# derive macros FromRequest / FromRequestParts / FromRef.
+axum = { workspace = true, features = ["macros"] }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# `Cached<T>` runs an extractor once per request, however often it is asked for.
+axum-extra = { workspace = true }
+# Declarative validation: #[derive(Validate)] + #[validate(length(..), email, range(..))].
+validator = { workspace = true }
+# The alternative validation crate (rules are `#[garde(..)]`, validation takes a context).
+garde = { workspace = true }
+# One error type for the whole module.
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# `oneshot` for socket-free tests.
+tower = { workspace = true }
