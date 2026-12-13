@@ -1,0 +1,16 @@
+[package]
+name = "module-10-tower-basics"
+version = "0.1.0"
+edition = "2021"
+description = "Axum Full Course, Module 10: Tower fundamentals — Service, Layer, ServiceBuilder, layer order, route_layer, oneshot"
+
+[dependencies]
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Service, Layer, ServiceBuilder, ServiceExt::oneshot, timeout/limit/load-shed layers.
+tower = { workspace = true }
+
+[dev-dependencies]
+tower = { workspace = true }

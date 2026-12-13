@@ -200,4 +200,4 @@ curl -s  -X POST $BASE/twice -d 'hello body'
 
 Previous: [Module 08](../module-08-errors)
 
-Next: Module 10 - Tower Fundamentals (coming soon — published with its video)
+Next: [Module 10 - Tower Fundamentals](../module-10-tower-basics)

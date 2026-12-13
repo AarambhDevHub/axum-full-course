@@ -13,7 +13,7 @@ members = [
     "module-07-state",
     "module-08-errors",
     "module-09-validation",
-    # "module-10-tower-basics",
+    "module-10-tower-basics",
     # "module-11-middleware",
     # "module-12-tower-http",
     # "module-13-static-html",
